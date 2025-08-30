@@ -1,0 +1,180 @@
+:root{
+  --bg: #0b132b;          /* deep navy */
+  --panel: #1c2541;       /* panel blue */
+  --accent: #3a86ff;      /* action blue */
+  --accent-2: #00d1b2;    /* teal pop */
+  --text: #e6eefc;        /* soft white */
+  --muted: #a8b3cf;       /* muted text */
+  --danger: #ff5a5f;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{ box-sizing: border-box; }
+html,body{
+  margin:0; padding:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #0b132b 0%, #0f1a3a 100%);
+  color: var(--text);
+}
+
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Header */
+.app-header{
+  position: sticky; top:0; z-index: 10;
+  background: rgba(12, 19, 43, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.app-header .container{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 16px 16px;
+}
+.app-header h1{ margin:0; font-size: 20px; letter-spacing: .3px; }
+.view-link{
+  color: var(--text);
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: transform .15s ease, background .15s ease;
+}
+.view-link:hover{ background: rgba(255,255,255,.06); transform: translateY(-1px); }
+
+/* Layout */
+.layout{
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Sidebar */
+.sidebar{
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.06);
+}
+.sidebar h2{
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--accent-2);
+}
+.club-list{
+  list-style: none; margin: 0; padding: 0;
+}
+.club-list li{
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 10px;
+}
+.club-list li:last-child{ margin-bottom: 0; }
+
+/* Main content / card form */
+.content{
+  display:flex;
+  align-items: center; /* vertically centers the card */
+  justify-content: center; /* horizontally centers the card */
+  min-height: 70vh;
+}
+
+.card{
+  width: 100%;
+  max-width: 560px;
+  background: radial-gradient(1200px 500px at -10% -20%, rgba(58,134,255,.15), transparent 60%),
+              radial-gradient(1000px 600px at 120% 120%, rgba(0,209,178,.12), transparent 60%),
+              var(--panel);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 24px 22px;
+  box-shadow: var(--shadow);
+}
+.card h2{
+  margin-top:0;
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+  color: var(--accent);
+}
+
+.form-row{
+  display:flex; flex-direction: column;
+  margin-bottom: 14px;
+}
+.form-row label{
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.form-row input, .form-row select{
+  background: #141b34;
+  color: var(--text);
+  padding: 12px 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  outline: none;
+  transition: border .15s ease, box-shadow .15s ease;
+}
+.form-row input:focus, .form-row select:focus{
+  border-color: rgba(58,134,255,.7);
+  box-shadow: 0 0 0 3px rgba(58,134,255,.2);
+}
+
+.error{
+  display:none;
+  color: var(--danger);
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+/* Centered button */
+.btn-primary{
+  display:block;
+  margin: 16px auto 8px auto; /* centers the button */
+  padding: 12px 22px;
+  background: linear-gradient(90deg, var(--accent) 0%, #6aa7ff 100%);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .15s ease, opacity .15s ease;
+  box-shadow: 0 8px 20px rgba(58,134,255,.35);
+}
+.btn-primary:hover{ transform: translateY(-1px); }
+.btn-primary:active{ transform: translateY(0); opacity: .9; }
+
+.note{
+  text-align:center;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Footer */
+.app-footer{
+  border-top: 1px solid rgba(255,255,255,.05);
+  margin-top: 28px;
+}
+.app-footer .container{
+  padding: 18px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .layout{ grid-template-columns: 1fr; }
+  .sidebar{ order: 2; }
+  .content{ order: 1; min-height: auto; }
+}

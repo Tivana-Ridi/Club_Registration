@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ULAB Club Membership</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>ULAB Club Membership</h1>
+      <a class="view-link" href="view.php" title="View your membership">View My Membership</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar with club list -->
+    <aside class="sidebar">
+      <h2>Available Clubs</h2>
+      <ul class="club-list">
+        <li>Computer Programming Club (UCPC)</li>
+        <li>Art &amp; Photography Club (UAPC)</li>
+        <li>ULAB Film Club (UFC)</li>
+        <li>ULAB Robotics Club (URC)</li>
+        <li>ULAB Adventure Club (UAC)</li>
+        <li>ULAB Sports Club (USC)</li>
+      </ul>
+    </aside>
+
+    <!-- Main content with centered form -->
+    <main class="content">
+      <section class="card">
+        <h2>Register for a Club</h2>
+        <form id="clubForm" action="register.php" method="post" novalidate>
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Humayra Rahman " required />
+            <small class="error" id="err-name"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="student_id">Student ID</label>
+            <input type="text" id="student_id" name="student_id" placeholder="e.g., 221014---" required />
+            <small class="error" id="err-id"></small>
+          </div>
+
+          <div class="form-row">
+            <label for="club">Select Club</label>
+            <select id="club" name="club" required>
+              <option value="">-- Choose your club --</option>
+              <option value="Computer Programming Club (UCPC)">Computer Programming Club (UCPC)</option>
+              <option value="Art & Photography Club (UAPC)">Art & Photography Club (UAPC)</option>
+              <option value="ULAB Film Club (UFC)">ULAB Film Club (UFC)</option>
+              <option value="ULAB Robotics Club (URC)">ULAB Robotics Club (URC)</option>
+              <option value="ULAB Adventure Club (UAC)">ULAB Adventure Club (UAC)</option>
+              <option value="ULAB Sports Club (USC)">ULAB Sports Club (USC)</option>
+            </select>
+            <small class="error" id="err-club"></small>
+          </div>
+
+          <button type="submit" class="btn-primary">Register</button>
+          <p class="note">You can register for one club using your Student ID.</p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> University of Liberal Arts Bangladesh (ULAB)</small>
+    </div>
+  </footer>
+</body>
+</html>
